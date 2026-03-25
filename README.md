@@ -56,20 +56,14 @@ plugin-career-coach/
 
 설치 후 스킬과 에이전트가 자동으로 사용 가능해집니다.
 
-### Claude Desktop에서 설치
+### Claude Code에서 플러그인으로 설치
 
-MCP 설정 파일(`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS)에 추가:
+1. Claude Code 설정 열기
+2. Plugins 섹션으로 이동
+3. "Add from URL" 클릭
+4. GitHub URL 입력: `https://github.com/Jimmy-Jung/plugin-career-coach`
 
-```json
-{
-  "mcpServers": {
-    "career-coach": {
-      "command": "npx",
-      "args": ["-y", "@cursor/career-coach-mcp"]
-    }
-  }
-}
-```
+설치 후 스킬과 에이전트가 자동으로 사용 가능해집니다.
 
 ### 수동 설치 (로컬 개발용)
 
