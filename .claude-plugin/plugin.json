@@ -1,5 +1,6 @@
 {
   "name": "career-coach",
+  "version": "1.0.0",
   "description": "Interview-based career story collection, archetype extraction, and resume or cover letter generation workflow.",
   "author": {
     "name": "JunyoungJung",

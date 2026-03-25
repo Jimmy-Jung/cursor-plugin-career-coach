@@ -1,17 +1,19 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "jimmy-jung-career-plugins",
-  "description": "Marketplace for Jimmy Jung's Claude Code career workflow plugins.",
   "owner": {
     "name": "JunyoungJung",
     "email": "joony300@gmail.com"
+  },
+  "metadata": {
+    "description": "Marketplace for Jimmy Jung's Claude Code career workflow plugins.",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "career-coach",
       "description": "Interview-based career story collection, archetype extraction, and resume or cover letter generation workflow.",
       "source": "./",
-      "strict": false,
+      "strict": true,
       "skills": [
         "./skills/career-coach"
       ]
