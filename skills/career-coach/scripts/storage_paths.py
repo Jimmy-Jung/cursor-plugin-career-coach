@@ -58,6 +58,7 @@ PERMANENT_TOP_LEVEL = {
     "SKILL.md",
     "state-schema.md",
     ".gitignore",
+    "agents",
     "scripts",
     "templates",
     "references",
@@ -123,6 +124,8 @@ def classify_skill_path(path: Path) -> str:
         return "ephemeral"
 
     first_part = relative.parts[0] if relative.parts else ""
+    if relative.name == ".DS_Store":
+        return "ephemeral"
     if first_part in PERMANENT_TOP_LEVEL:
         return "permanent"
 
