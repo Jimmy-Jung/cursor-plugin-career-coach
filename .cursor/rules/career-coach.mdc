@@ -1,0 +1,25 @@
+---
+description: Use the career-coach workflow for resume, cover letter, JD tailoring, career story collection, and archetype extraction tasks in this repository.
+alwaysApply: false
+---
+
+<!-- Author: JunyoungJung | Date: 2026-03-25 -->
+
+# Career Coach Rule
+
+Use this rule when the task is about:
+
+- resumes
+- cover letters
+- career stories
+- job applications
+- JD matching
+- archetype or working-style extraction
+
+Follow this workflow:
+
+1. Read `README.md`, `skills/career-coach/SKILL.md`, `skills/career-coach/state-schema.md`, and `agents/career-consultant.md`.
+2. Use the Python scripts in `skills/career-coach/scripts/` as the main entrypoints.
+3. Check existing sessions before creating a new one.
+4. Run the interview workflow before generating final documents.
+5. Keep user-facing explanations concise and in Korean.

@@ -1,36 +1,25 @@
 # Career Coach
 
-인터뷰 기반으로 경력 스토리를 수집하고, 이력서와 자기소개서를 생성하는 `skill + agent + Python CLI` 저장소입니다.
+인터뷰 기반으로 경력 스토리를 수집하고, 이력서와 자기소개서를 생성하는 `skill + agent + plugin metadata + Python CLI` 저장소입니다.
 
 GitHub: `https://github.com/Jimmy-Jung/plugin-career-coach`
 
-## 저장소 성격
+## 무엇을 하는 저장소인가
 
-이 저장소는 Cursor 및 Claude Code 플러그인 마켓플레이스용으로 설계되었습니다.
+이 저장소는 Cursor 플러그인과 Claude Code 플러그인 마켓플레이스 양쪽을 겨냥한 커리어 문서화 워크플로우 저장소입니다.
 
-### 스킬 구조
+핵심 구성:
 
-```text
-skills/career-coach/
-├── SKILL.md                    # 스킬 정의 및 워크플로우
-├── agents/
-│   └── openai.yaml            # UI 메타데이터
-├── scripts/                   # Python CLI
-├── templates/                 # 문서 템플릿
-└── references/                # 참고 문서
-```
+- `skills/career-coach/SKILL.md`: 스킬 정의와 인터뷰 워크플로우
+- `skills/career-coach/agents/openai.yaml`: UI 메타데이터
+- `agents/career-consultant.md`: 에이전트 역할 정의
+- `skills/career-coach/scripts/`: 세션, 인터뷰, 렌더링, 검증 스크립트
+- `.cursor-plugin/plugin.json`: Cursor 플러그인 메타데이터
+- `.claude-plugin/marketplace.json`: Claude Code 마켓플레이스 메타데이터
+- `.claude-plugin/plugin.json`: Claude Code 플러그인 메타데이터
+- `commands/career-coach.md`: Claude Code 플러그인 커맨드
 
-### 마켓플레이스 요구사항
-
-- ✅ SKILL.md with YAML frontmatter (name, description)
-- ✅ agents/openai.yaml for UI metadata
-- ✅ Scripts for execution
-- ✅ Templates and references
-- ✅ Validation passed
-
-플러그인 설치 시 에이전트가 자동으로 스킬을 인식하고 사용할 수 있습니다.
-
-## 주요 기능
+주요 기능:
 
 - 인터뷰 기반 경험 수집
 - 아키타입/업무 스타일 추론
@@ -38,29 +27,52 @@ skills/career-coach/
 - AI 티가 나는 표현 자동 정리
 - 세션 저장 및 재개
 
-## 디렉터리 구조
+## 저장소 구조
 
 ```text
 plugin-career-coach/
+├── .claude/
+│   └── commands/
+├── .claude-plugin/
+│   ├── marketplace.json
+│   └── plugin.json
+├── .cursor/
+│   └── rules/
 ├── .cursor-plugin/
-│   └── plugin.json            # 플러그인 메타데이터
+│   └── plugin.json
 ├── agents/
-│   └── career-consultant.md   # 에이전트 정의
+│   └── career-consultant.md
+├── CLAUDE.md
+├── commands/
+│   └── career-coach.md
 ├── skills/
 │   └── career-coach/
-│       ├── SKILL.md           # 스킬 정의 (frontmatter + 워크플로우)
+│       ├── SKILL.md
 │       ├── agents/
-│       │   └── openai.yaml    # UI 메타데이터
-│       ├── scripts/           # Python CLI
-│       ├── templates/         # 문서 템플릿
-│       └── references/        # 참고 문서
-├── .career-coach/             # 런타임 상태 및 출력
-├── .gitignore
-├── CONTRIBUTING.md
-├── LICENSE
+│       │   └── openai.yaml
+│       ├── scripts/
+│       ├── templates/
+│       ├── references/
+│       └── state-schema.md
+├── .career-coach/
 ├── README.md
 └── requirements.txt
 ```
+
+핵심 디렉터리 역할:
+
+- `.cursor-plugin/plugin.json`: Cursor 플러그인 메타데이터
+- `.cursor/rules/career-coach.mdc`: Cursor 프로젝트 규칙
+- `.claude-plugin/marketplace.json`: Claude Code 마켓플레이스 정의
+- `.claude-plugin/plugin.json`: Claude Code 플러그인 정의
+- `CLAUDE.md`: 로컬 Claude Code 프로젝트 메모리
+- `.claude/commands/career-coach.md`: 로컬 Claude Code 개발용 커맨드
+- `commands/career-coach.md`: Claude Code 플러그인 커맨드
+- `skills/career-coach/SKILL.md`: 스킬 설명과 인터뷰 규칙
+- `skills/career-coach/agents/openai.yaml`: 스킬 UI 메타데이터
+- `agents/career-consultant.md`: 보조 에이전트 정의
+- `skills/career-coach/scripts/`: 인터뷰, 상태 저장, 렌더링, 검증 로직
+- `.career-coach/`: 런타임 상태, 출력, 임시 파일 저장 위치
 
 ## 설치 방법
 
@@ -73,30 +85,44 @@ plugin-career-coach/
 
 설치 후 스킬과 에이전트가 자동으로 사용 가능해집니다.
 
-### Claude Code에서 플러그인으로 설치
+### Claude Code에서 플러그인 마켓플레이스로 설치
 
-1. Claude Code 설정 열기
-2. Plugins 섹션으로 이동
-3. "Add from URL" 클릭
-4. GitHub URL 입력: `https://github.com/Jimmy-Jung/plugin-career-coach`
+1. Claude Code에서 마켓플레이스를 추가합니다.
 
-설치 후 스킬과 에이전트가 자동으로 사용 가능해집니다.
+```text
+/plugin marketplace add Jimmy-Jung/plugin-career-coach
+```
+
+2. 플러그인을 설치합니다.
+
+```text
+/plugin install career-coach@jimmy-jung-career-plugins
+```
+
+3. 설치 후 `career-coach` 스킬과 커맨드를 사용할 수 있습니다.
+
+즉, Claude Code에서도 `MCP`가 아니라 `플러그인 마켓플레이스` 방식으로 설치할 수 있습니다.
 
 ### 수동 설치 (로컬 개발용)
 
-### 수동 설치 (로컬 개발용)
-
-#### 요구사항
+요구사항:
 
 - Python 3.8+
 - `PyYAML`
 
-##### 1. 저장소 클론
+설치:
 
 ```bash
 git clone https://github.com/Jimmy-Jung/plugin-career-coach.git
 cd plugin-career-coach
 python3 -m pip install -r requirements.txt
+```
+
+설치 확인:
+
+```bash
+python3 skills/career-coach/scripts/validate_skill_layout.py
+python3 skills/career-coach/scripts/smoke_test.py
 ```
 
 ## 빠른 시작
