@@ -1,11 +1,6 @@
 ---
 name: career-coach
 description: Interview-based career story collection skill for resume and cover letter creation. Collects user experiences through guided interviews, extracts character archetypes, and generates tailored career documents matching target company tone. Use when the user wants to create or refine a resume, cover letter, or career story document.
-compatibility:
-  - tool: python3
-    check: python3 --version
-  - tool: pyyaml
-    check: python3 -c "import yaml"
 ---
 
 # Career Coach Skill

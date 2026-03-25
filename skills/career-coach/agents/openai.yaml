@@ -1,0 +1,7 @@
+interface:
+  display_name: "Career Coach"
+  short_description: "인터뷰 기반 이력서와 자기소개서 생성"
+  default_prompt: "Use $career-coach to create a tailored resume and cover letter through guided interviews."
+
+policy:
+  allow_implicit_invocation: true

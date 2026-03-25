@@ -6,12 +6,27 @@ GitHub: `https://github.com/Jimmy-Jung/plugin-career-coach`
 
 ## 저장소 성격
 
-이 저장소는 Cursor 플러그인으로 동작하도록 설계되었습니다.
+이 저장소는 Cursor 및 Claude Code 플러그인 마켓플레이스용으로 설계되었습니다.
 
-- `.cursor-plugin/plugin.json`: 플러그인 메타데이터
-- `skills/career-coach/`: 스킬 정의, 템플릿, 참고 자료, Python 스크립트
-- `agents/`: 에이전트 정의
-- `.career-coach/`: 실행 중 생성되는 세션 상태와 결과 문서 저장 위치
+### 스킬 구조
+
+```text
+skills/career-coach/
+├── SKILL.md                    # 스킬 정의 및 워크플로우
+├── agents/
+│   └── openai.yaml            # UI 메타데이터
+├── scripts/                   # Python CLI
+├── templates/                 # 문서 템플릿
+└── references/                # 참고 문서
+```
+
+### 마켓플레이스 요구사항
+
+- ✅ SKILL.md with YAML frontmatter (name, description)
+- ✅ agents/openai.yaml for UI metadata
+- ✅ Scripts for execution
+- ✅ Templates and references
+- ✅ Validation passed
 
 플러그인 설치 시 에이전트가 자동으로 스킬을 인식하고 사용할 수 있습니다.
 
@@ -28,16 +43,18 @@ GitHub: `https://github.com/Jimmy-Jung/plugin-career-coach`
 ```text
 plugin-career-coach/
 ├── .cursor-plugin/
-│   └── plugin.json
+│   └── plugin.json            # 플러그인 메타데이터
 ├── agents/
-│   └── career-consultant.md
+│   └── career-consultant.md   # 에이전트 정의
 ├── skills/
 │   └── career-coach/
-│       ├── SKILL.md
-│       ├── state-schema.md
-│       ├── scripts/
-│       ├── templates/
-│       └── references/
+│       ├── SKILL.md           # 스킬 정의 (frontmatter + 워크플로우)
+│       ├── agents/
+│       │   └── openai.yaml    # UI 메타데이터
+│       ├── scripts/           # Python CLI
+│       ├── templates/         # 문서 템플릿
+│       └── references/        # 참고 문서
+├── .career-coach/             # 런타임 상태 및 출력
 ├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE
