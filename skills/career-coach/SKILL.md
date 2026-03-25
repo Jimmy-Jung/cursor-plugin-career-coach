@@ -1,6 +1,6 @@
 ---
 name: career-coach
-description: Interview-based career story collection skill for resume and cover letter creation. Collects user experiences through guided interviews, extracts character archetypes, and generates tailored career documents matching target company tone. Use when the user wants to create or refine a resume, cover letter, or career story document.
+description: "Interview-based career story collection skill for resume and cover letter creation. Collects user experiences through guided interviews, extracts character archetypes, and generates tailored career documents matching target company tone. Use this skill whenever the user mentions resumes, cover letters, career documents, job applications, self-introduction letters (자기소개서), career stories, interview preparation, archetype analysis, or wants help with any job search documentation — even if they don't explicitly say 'career coach'. Also triggers for requests like '이력서 써줘', '자소서 도와줘', '지원서류 준비', or any career document refinement."
 ---
 
 # Career Coach Skill
