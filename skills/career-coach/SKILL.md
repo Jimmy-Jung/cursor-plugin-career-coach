@@ -60,18 +60,18 @@ compatibility:
 - `templates/` 아래의 문서 템플릿
 - `references/` 아래의 참고 자료
 
-임시 사용 파일:
+프로젝트 루트 런타임 파일:
 
-- `tmp/`: 일회성 변환 파일, 수동 확인용 중간 산출물
-- `scratch/`: 캐릭터 가설, 문체 메모, 인터뷰 중간 요약
-- `debug/`: 디버그 로그, 비교 스냅샷
-- `tmp/session-inputs/{session_id}/`: 사용자별 입력 YAML
+- `.career-coach/tmp/`: 일회성 변환 파일, 사용자별 입력 YAML
+- `.career-coach/scratch/`: 캐릭터 가설, 문체 메모, 인터뷰 중간 요약
+- `.career-coach/debug/`: 디버그 로그, 비교 스냅샷
 
 운영 규칙:
 
-- 세션 상태와 최종 문서는 스킬 폴더 안이 아니라 `.cursor/project/state/`, `.cursor/project/output/` 아래에만 둡니다.
+- 세션 상태와 최종 문서는 스킬 폴더 안이 아니라 `.career-coach/state/`, `.career-coach/output/` 아래에만 둡니다.
 - 새 스크립트는 경로를 하드코딩하지 말고 반드시 `scripts/storage_paths.py`를 사용합니다.
-- 스킬 폴더 안에서 새 파일을 만들어야 할 때 영구 자산이 아니면 반드시 `tmp/`, `scratch/`, `debug/` 중 하나에 둡니다.
+- 스킬 폴더 안에는 스킬 문서, 템플릿, 참고 자료, Python 로직만 둡니다.
+- 영구 자산이 아닌 런타임 파일은 반드시 `.career-coach/` 아래에 둡니다.
 
 ## 인터뷰 운영 규칙
 
@@ -120,9 +120,9 @@ compatibility:
 ### Step 0: 세션 시작
 
 ```bash
-python3 .cursor/skills/career-coach/scripts/save_session.py list
-python3 .cursor/skills/career-coach/scripts/init_session.py "이름" "지원회사"
-python3 .cursor/skills/career-coach/scripts/save_session.py load {session_id}
+python3 skills/career-coach/scripts/save_session.py list
+python3 skills/career-coach/scripts/init_session.py "이름" "지원회사"
+python3 skills/career-coach/scripts/save_session.py load {session_id}
 ```
 
 `init_session.py`는 상태 파일을 즉시 저장합니다.
@@ -130,9 +130,9 @@ python3 .cursor/skills/career-coach/scripts/save_session.py load {session_id}
 대화형 인터뷰를 진행할 때는 아래 명령을 사용합니다.
 
 ```bash
-python3 .cursor/skills/career-coach/scripts/interview_runner.py next {session_id}
-python3 .cursor/skills/career-coach/scripts/interview_runner.py answer {session_id} "답변"
-python3 .cursor/skills/career-coach/scripts/interview_runner.py status {session_id}
+python3 skills/career-coach/scripts/interview_runner.py next {session_id}
+python3 skills/career-coach/scripts/interview_runner.py answer {session_id} "답변"
+python3 skills/career-coach/scripts/interview_runner.py status {session_id}
 ```
 
 `interview_runner.py`의 UX 원칙:
@@ -274,7 +274,7 @@ JD가 있으면 먼저 읽고 키워드를 뽑은 뒤 질문합니다. JD가 없
 ### Step 7: 문서 생성
 
 ```bash
-python3 .cursor/skills/career-coach/scripts/document_renderer.py --session-id {session_id}
+python3 skills/career-coach/scripts/document_renderer.py --session-id {session_id}
 ```
 
 렌더링 전에:
@@ -294,7 +294,7 @@ python3 .cursor/skills/career-coach/scripts/document_renderer.py --session-id {s
 섹션 단위 수정이 필요하면 `section_patch.py`를 사용합니다.
 
 ```bash
-python3 .cursor/skills/career-coach/scripts/section_patch.py patch {doc_path} "지원 동기" --content "새 내용"
+python3 skills/career-coach/scripts/section_patch.py patch {doc_path} "지원 동기" --content "새 내용"
 ```
 
 ## 스크립트 사용 메모
@@ -312,7 +312,7 @@ python3 .cursor/skills/career-coach/scripts/section_patch.py patch {doc_path} "�
 - `scripts/validate_skill_layout.py`: 경로/레이아웃 검사
 - `scripts/smoke_test.py`: 샘플 세션 기반 스모크 테스트
 
-현재 구현은 YAML hydration 중심이므로, 대화형 인터뷰로 받은 답변은 필요시 `tmp/session-inputs/{session_id}/`에 정리한 뒤 반영합니다.
+현재 구현은 YAML hydration 중심이므로, 대화형 인터뷰로 받은 답변은 필요시 `.career-coach/tmp/session-inputs/{session_id}/`에 정리한 뒤 반영합니다.
 
 ## 품질 체크리스트
 
@@ -337,7 +337,6 @@ python3 .cursor/skills/career-coach/scripts/section_patch.py patch {doc_path} "�
 ## 검증 명령
 
 ```bash
-make career-coach-validate
-python3 .cursor/skills/career-coach/scripts/validate_skill_layout.py
-python3 .cursor/skills/career-coach/scripts/smoke_test.py
+python3 skills/career-coach/scripts/validate_skill_layout.py
+python3 skills/career-coach/scripts/smoke_test.py
 ```

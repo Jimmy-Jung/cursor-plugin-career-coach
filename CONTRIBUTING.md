@@ -1,111 +1,70 @@
-# Contributing to Career Coach Plugin
+# Contributing to Career Coach
 
-Thank you for your interest in contributing to the Career Coach plugin!
+이 저장소는 `career-coach` 스킬과 관련 Python 스크립트를 함께 관리합니다.
 
-## How to Contribute
+## 기여 기본 원칙
 
-### Reporting Issues
+- 구조보다 기능을 먼저 추가하지 않습니다. 문서, 스키마, 스크립트가 같은 기준을 보도록 유지합니다.
+- 경로는 하드코딩하지 않고 `skills/career-coach/scripts/storage_paths.py`를 사용합니다.
+- 인터뷰 질문, 상태 스키마, 템플릿 필드는 서로 일치해야 합니다.
+- 초보 사용자도 이해할 수 있는 결과를 우선합니다.
 
-If you find a bug or have a feature request:
-
-1. Check existing issues to avoid duplicates
-2. Create a new issue with:
-   - Clear description of the problem/feature
-   - Steps to reproduce (for bugs)
-   - Expected vs. actual behavior
-   - Environment details (OS, Python version, etc.)
-
-### Submitting Pull Requests
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Make your changes
-4. Test thoroughly:
-   - Run `python3 skills/career-coach/scripts/smoke_test.py`
-   - Test with actual interview workflow
-   - Verify document generation quality
-5. Commit with clear messages
-6. Push to your fork
-7. Create a Pull Request with:
-   - Description of changes
-   - Motivation/use case
-   - Test results
-
-## Development Guidelines
-
-### Code Style
-
-- Follow PEP 8 for Python code
-- Use type hints where appropriate
-- Add docstrings to functions and classes
-- Keep functions focused and single-purpose
-
-### Project Structure
-
-- **Skills**: Interview logic and workflow in `skills/career-coach/`
-- **Scripts**: Python utilities in `skills/career-coach/scripts/`
-- **Templates**: Document templates in `skills/career-coach/templates/`
-- **References**: Archetype patterns and tone guides in `skills/career-coach/references/`
-- **Agents**: AI agent definitions in `agents/`
-
-### Path Management
-
-Always use `storage_paths.py` functions for file paths:
-
-```python
-from storage_paths import get_state_dir, get_output_dir
-
-state_dir = get_state_dir()  # NOT hardcoded paths
-output_dir = get_output_dir()
-```
-
-### Testing
-
-Run tests before submitting:
+## 개발 환경
 
 ```bash
-# Smoke test
-python3 skills/career-coach/scripts/smoke_test.py
+git clone https://github.com/Jimmy-Jung/cursor-plugin-career-coach.git
+cd cursor-plugin-career-coach
+python3 -m pip install -r requirements.txt
+```
 
-# Layout validation
+## 작업 전 확인
+
+- `skills/career-coach/` 아래 구조를 먼저 확인합니다.
+- 새 문서나 스크립트를 추가할 때 영구 자산인지 런타임 산출물인지 먼저 구분합니다.
+- 스킬 내부에는 스킬 문서와 로직만 둡니다.
+- 런타임 파일은 `.career-coach/tmp/`, `.career-coach/scratch/`, `.career-coach/debug/` 아래에 둡니다.
+
+## 테스트
+
+변경 전후로 아래 명령을 기준으로 검증합니다.
+
+```bash
 python3 skills/career-coach/scripts/validate_skill_layout.py
+python3 skills/career-coach/scripts/smoke_test.py
+```
 
-# Full workflow test (manual)
+수동 확인이 필요할 때:
+
+```bash
 python3 skills/career-coach/scripts/init_session.py "Test User" "Test Company"
+python3 skills/career-coach/scripts/save_session.py list
 python3 skills/career-coach/scripts/interview_runner.py next <session-id>
 ```
 
-## Areas for Contribution
+## 코드 스타일
 
-### High Priority
+- Python은 PEP 8을 따릅니다.
+- 가능한 곳에는 type hint를 사용합니다.
+- 함수는 한 가지 책임에 집중하게 유지합니다.
+- 한국어 사용자가 읽기 쉬운 변수명과 출력 메시지를 우선합니다.
 
-- [ ] English language interview playbook
-- [ ] Additional document templates (European CV, academic CV)
-- [ ] Enhanced archetype detection algorithms
-- [ ] Job description parser improvements
+## 문서 수정 원칙
 
-### Medium Priority
+- README는 실제 저장소 구조만 설명합니다.
+- 존재하지 않는 명령, 파일, 배포 방식을 문서에 남기지 않습니다.
+- 저장 경로 표기는 `.career-coach/` 기준으로 통일합니다.
+- `skills/career-coach/` 아래에 임시 폴더를 다시 만들지 않습니다.
 
-- [ ] Web UI for session management
-- [ ] Resume/cover letter preview in browser
-- [ ] Export to PDF/DOCX
-- [ ] Integration with job boards
+## 제안 가능한 개선 영역
 
-### Low Priority
+- JD 분석 정확도 개선
+- 아키타입 추론 규칙 보강
+- 추가 이력서/자기소개서 템플릿
+- PDF/DOCX 내보내기
+- 다국어 인터뷰 시나리오
 
-- [ ] Analytics for interview completion rates
-- [ ] A/B testing different question phrasings
-- [ ] Machine learning for archetype refinement
+## 이슈와 PR
 
-## Code of Conduct
-
-- Be respectful and constructive
-- Focus on the issue, not the person
-- Accept feedback gracefully
-- Help others learn and grow
-
-## Questions?
-
-Open a discussion on GitHub or reach out to the maintainer.
-
-Thank you for helping make Career Coach better!
+- 변경 이유를 먼저 설명합니다.
+- 문서 변경이면 어떤 사용 흐름이 개선되는지 같이 적습니다.
+- 스크립트 변경이면 검증 결과를 함께 남깁니다.

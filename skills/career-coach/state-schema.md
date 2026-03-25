@@ -1,20 +1,23 @@
 # 세션 상태 스키마
 
-career-story 스킬이 실제로 사용하는 YAML 상태 구조입니다.
+`career-coach` 스킬이 실제로 사용하는 YAML 상태 구조입니다.
 
 ## 파일 위치
 
-`.cursor/project/state/career-sessions/{session-id}.yaml`
+기본 상태 파일 위치:
 
-최종 문서 출력 위치:
+`.career-coach/state/{session-id}.yaml`
 
-`.cursor/project/output/career-story/{session-id}/`
+기본 문서 출력 위치:
+
+`.career-coach/output/{session-id}/`
 
 운영 규칙:
 
-- 세션 YAML과 최종 이력서/자소서는 스킬 폴더 안이 아니라 `.cursor/project/state/`, `.cursor/project/output/` 아래에만 둡니다.
-- 스킬 폴더 내부 임시 파일은 `tmp/`, `scratch/`, `debug/`만 사용합니다.
+- 세션 YAML과 최종 문서는 스킬 폴더 바깥의 `.career-coach/` 아래에 둡니다.
+- 임시 입력, 메모, 디버그 산출물도 스킬 폴더 바깥의 `.career-coach/` 아래에 둡니다.
 - 스크립트에서 경로를 직접 하드코딩하지 말고 `scripts/storage_paths.py`를 사용합니다.
+- `CAREER_COACH_STATE_DIR`, `CAREER_COACH_OUTPUT_DIR` 환경 변수로 저장 위치를 바꿀 수 있습니다.
 
 ## 스키마
 
@@ -176,6 +179,6 @@ documents:
 
 ## 현재 구현 기준 스크립트
 
-- 초기 상태 생성: [save_session.py](/Users/jimmy/Desktop/PlanStudio/.cursor/skills/career-story/scripts/save_session.py)
-- 세션 초기화: [init_session.py](/Users/jimmy/Desktop/PlanStudio/.cursor/skills/career-story/scripts/init_session.py)
-- 문서 렌더링: [document_renderer.py](/Users/jimmy/Desktop/PlanStudio/.cursor/skills/career-story/scripts/document_renderer.py)
+- 초기 상태 생성: `skills/career-coach/scripts/save_session.py`
+- 세션 초기화: `skills/career-coach/scripts/init_session.py`
+- 문서 렌더링: `skills/career-coach/scripts/document_renderer.py`

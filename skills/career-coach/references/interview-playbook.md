@@ -3,7 +3,7 @@
 Author: JunyoungJung
 Date: 2026-03-24
 
-이 문서는 `career-story` 스킬이 실제 인터뷰를 진행할 때 사용할 질문 운영 가이드입니다.
+이 문서는 `career-coach` 스킬이 실제 인터뷰를 진행할 때 사용할 질문 운영 가이드입니다.
 
 ## 기본 규칙
 

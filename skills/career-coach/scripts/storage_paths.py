@@ -53,6 +53,7 @@ def get_output_dir() -> Path:
 
 CAREER_SESSION_DIR = get_state_dir()
 CAREER_OUTPUT_DIR = get_output_dir()
+CAREER_RUNTIME_DIR = get_project_root() / ".career-coach"
 PERMANENT_TOP_LEVEL = {
     "SKILL.md",
     "state-schema.md",
@@ -66,11 +67,11 @@ EPHEMERAL_SCRIPT_DIRS = {Path("scripts/__pycache__")}
 
 
 def ensure_ephemeral_dir(kind: str) -> Path:
-    """임시 파일 전용 디렉터리를 보장합니다."""
+    """프로젝트 루트의 임시 파일 전용 디렉터리를 보장합니다."""
     if kind not in EPHEMERAL_TOP_LEVEL:
         raise ValueError(f"지원하지 않는 임시 디렉터리입니다: {kind}")
 
-    path = SKILL_ROOT / kind
+    path = CAREER_RUNTIME_DIR / kind
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -97,15 +98,8 @@ def build_ephemeral_path(kind: str, *parts: str) -> Path:
 
 
 def is_ephemeral_path(path: Path) -> bool:
-    """경로가 스킬 내 임시 영역인지 확인합니다."""
+    """경로가 스킬 내부에서 허용되는 임시 영역인지 확인합니다."""
     resolved = path.resolve()
-
-    for name in EPHEMERAL_TOP_LEVEL:
-        try:
-            resolved.relative_to((SKILL_ROOT / name).resolve())
-            return True
-        except ValueError:
-            continue
 
     for script_dir in EPHEMERAL_SCRIPT_DIRS:
         try:
