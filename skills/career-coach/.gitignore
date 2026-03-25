@@ -1,0 +1,12 @@
+scripts/__pycache__/
+scripts/*.pyc
+tmp/**
+!tmp/
+!tmp/.keep
+scratch/**
+!scratch/
+!scratch/.keep
+debug/**
+!debug/
+!debug/.keep
+.DS_Store
