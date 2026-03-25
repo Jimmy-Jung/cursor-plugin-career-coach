@@ -2,17 +2,18 @@
 
 인터뷰 기반으로 경력 스토리를 수집하고, 이력서와 자기소개서를 생성하는 `skill + agent + Python CLI` 저장소입니다.
 
-GitHub: `https://github.com/Jimmy-Jung/cursor-plugin-career-coach`
+GitHub: `https://github.com/Jimmy-Jung/plugin-career-coach`
 
 ## 저장소 성격
 
-이 저장소는 일반적인 VS Code extension 코드베이스가 아닙니다.
+이 저장소는 Cursor 플러그인으로 동작하도록 설계되었습니다.
 
+- `.cursor-plugin/plugin.json`: 플러그인 메타데이터
 - `skills/career-coach/`: 스킬 정의, 템플릿, 참고 자료, Python 스크립트
 - `agents/`: 에이전트 정의
 - `.career-coach/`: 실행 중 생성되는 세션 상태와 결과 문서 저장 위치
 
-즉, 현재 레포지토리의 중심은 "플러그인 UI"가 아니라 "커리어 코치 워크플로우"입니다.
+플러그인 설치 시 에이전트가 자동으로 스킬을 인식하고 사용할 수 있습니다.
 
 ## 주요 기능
 
@@ -25,7 +26,9 @@ GitHub: `https://github.com/Jimmy-Jung/cursor-plugin-career-coach`
 ## 디렉터리 구조
 
 ```text
-cursor-plugin-career-coach/
+plugin-career-coach/
+├── .cursor-plugin/
+│   └── plugin.json
 ├── agents/
 │   └── career-consultant.md
 ├── skills/
@@ -35,34 +38,59 @@ cursor-plugin-career-coach/
 │       ├── scripts/
 │       ├── templates/
 │       └── references/
+├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
 
-## 요구사항
+## 설치 방법
+
+### Cursor에서 플러그인으로 설치
+
+1. Cursor 설정 열기
+2. Plugins 섹션으로 이동
+3. "Add from URL" 클릭
+4. GitHub URL 입력: `https://github.com/Jimmy-Jung/plugin-career-coach`
+
+설치 후 스킬과 에이전트가 자동으로 사용 가능해집니다.
+
+### Claude Desktop에서 설치
+
+MCP 설정 파일(`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS)에 추가:
+
+```json
+{
+  "mcpServers": {
+    "career-coach": {
+      "command": "npx",
+      "args": ["-y", "@cursor/career-coach-mcp"]
+    }
+  }
+}
+```
+
+### 수동 설치 (로컬 개발용)
+
+### 수동 설치 (로컬 개발용)
+
+#### 요구사항
 
 - Python 3.8+
 - `PyYAML`
 
-설치:
+##### 1. 저장소 클론
 
 ```bash
+git clone https://github.com/Jimmy-Jung/plugin-career-coach.git
+cd plugin-career-coach
 python3 -m pip install -r requirements.txt
 ```
 
 ## 빠른 시작
 
-### 1. 저장소 클론
-
-```bash
-git clone https://github.com/Jimmy-Jung/cursor-plugin-career-coach.git
-cd cursor-plugin-career-coach
-python3 -m pip install -r requirements.txt
-```
-
-### 2. 새 세션 생성
+### 1. 새 세션 생성
 
 ```bash
 python3 skills/career-coach/scripts/init_session.py "이름" "지원회사"

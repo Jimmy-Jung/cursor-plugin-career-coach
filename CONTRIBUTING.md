@@ -12,7 +12,7 @@
 ## 개발 환경
 
 ```bash
-git clone https://github.com/Jimmy-Jung/cursor-plugin-career-coach.git
+git clone https://github.com/Jimmy-Jung/plugin-career-coach.git
 cd cursor-plugin-career-coach
 python3 -m pip install -r requirements.txt
 ```
