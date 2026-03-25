@@ -411,7 +411,9 @@ def build_contribution_section(state: dict, selected: list[dict]) -> str:
         lines.append(f"- 제가 강하게 보여드릴 수 있는 방식은 {style['resume_focus']}입니다.")
 
     for point in matching_points[:2]:
-        lines.append(f"- {point}을 {company} 서비스 문제에 바로 연결할 수 있습니다.")
+        clean_point = point.rstrip(".")
+        particle = "를" if clean_point and clean_point[-1] in "아야어여오요우유으이" else "을"
+        lines.append(f"- {clean_point} 경험{particle} {company} 서비스에 바로 연결할 수 있습니다.")
 
     if selected:
         lead = selected[0]
@@ -419,7 +421,8 @@ def build_contribution_section(state: dict, selected: list[dict]) -> str:
 
     if primary in default_contribution_line:
         lines.append(f"- {default_contribution_line[primary]}")
-    lines.append(f"- 입사 후에는 {desired}")
+    desired_sentence = desired.rstrip(".")
+    lines.append(f"- 입사 후에는 {desired_sentence}에 기여하고 싶습니다.")
     return "\n".join(lines)
 
 
@@ -431,7 +434,8 @@ def build_closing_section(state: dict, selected: list[dict]) -> str:
     )
     evidence = state.get("persona", {}).get("evidence_snippets", [])
     if selected:
-        closing = f"{company}에서는 {selected[0].get('project', '대표 경험')}에서 보여드린 실행력으로 {desired}"
+        desired_sentence = desired.rstrip(".")
+        closing = f"{company}에서는 {selected[0].get('project', '대표 경험')}에서 보여드린 실행력으로 {desired_sentence}에 기여하겠습니다."
         if tone_profile(state).get("emotion_display", 0.5) >= 0.65 and evidence:
             return f"{closing} 특히 {evidence[0]}"
         return closing

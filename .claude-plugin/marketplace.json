@@ -16,6 +16,12 @@
       "strict": true,
       "skills": [
         "./skills/career-coach"
+      ],
+      "commands": [
+        "./commands/career-coach.md"
+      ],
+      "agents": [
+        "./agents/career-consultant.md"
       ]
     }
   ]

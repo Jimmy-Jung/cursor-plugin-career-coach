@@ -440,9 +440,78 @@ def build_next_questions(state: dict, limit: int = 1) -> list[dict[str, Any]]:
     return state["progress"]["pending_questions"]
 
 
+LABEL_SYNONYMS: dict[str, set[str]] = {
+    "협업맥락": {"협업방식", "협업", "협업경험", "같이한사람", "팀워크"},
+    "배운점": {"배움", "교훈", "깨달은점", "얻은것"},
+    "생긴습관": {"습관", "변화", "달라진점", "이후변화"},
+    "성과": {"결과", "임팩트", "impact", "효과"},
+    "기술스택": {"기술", "사용기술", "스택", "techstack", "도구"},
+    "시작계기": {"동기", "계기", "배경", "왜시작했나"},
+    "가장어려웠던문제": {"어려움", "도전", "챌린지", "문제"},
+    "당시감정": {"감정", "느낌", "기분"},
+    "내가한행동": {"행동", "해결", "실행", "대응"},
+    "핵심가치3개": {"가치", "핵심가치", "중요한가치"},
+    "좋은일의기준": {"잘한일기준", "일잘하는기준"},
+    "팀에서잘맞는역할": {"팀역할", "팀에서의역할"},
+    "가장자랑스러운순간": {"자랑스러운순간", "뿌듯했던때", "가장뿌듯했던순간"},
+    "후회했지만배운순간": {"아쉬운경험", "후회", "아쉬웠던결정과배운점"},
+    "동료들이보는나": {"동료평가", "동료가보는나"},
+    "문제를만나면": {"문제만났을때", "문제를만났을때", "문제대응"},
+    "자주반복하는루틴": {"루틴", "업무습관", "업무루틴"},
+    "스트레스대응": {"스트레스", "스트레스대처"},
+    "결정기준": {"의사결정기준", "판단기준", "의사결정"},
+}
+
+
+def _fuzzy_match_label(input_label: str, candidates: dict[str, str]) -> tuple[str | None, float]:
+    """입력 라벨과 가장 유사한 후보를 찾는다. (동의어 → 부분 포함 → 공통 문자 비율)"""
+    import unicodedata
+
+    def normalize(s: str) -> str:
+        s = unicodedata.normalize("NFC", s.strip().lower())
+        for particle in ("은", "는", "이", "가", "을", "를", "의", "에서", "에", "으로", "로"):
+            if s.endswith(particle) and len(s) > len(particle):
+                s = s[: -len(particle)]
+        return re.sub(r"\s+", "", s)
+
+    norm_input = normalize(input_label)
+    if not norm_input:
+        return None, 0.0
+
+    best_path: str | None = None
+    best_score = 0.0
+    for candidate_label, path in candidates.items():
+        norm_candidate = normalize(candidate_label)
+        if not norm_candidate:
+            continue
+        # 정확 매칭
+        if norm_input == norm_candidate:
+            return path, 1.0
+        # 동의어 매칭
+        synonyms = LABEL_SYNONYMS.get(norm_candidate, set())
+        if norm_input in synonyms:
+            return path, 0.95
+        # 부분 포함
+        if norm_input in norm_candidate or norm_candidate in norm_input:
+            score = min(len(norm_input), len(norm_candidate)) / max(len(norm_input), len(norm_candidate))
+            score = max(score, 0.6)
+        else:
+            # 공통 문자 비율
+            common = sum(1 for c in norm_input if c in norm_candidate)
+            score = (2 * common) / (len(norm_input) + len(norm_candidate)) if (len(norm_input) + len(norm_candidate)) > 0 else 0.0
+        if score > best_score:
+            best_score = score
+            best_path = path
+    return best_path, best_score
+
+
+FUZZY_MATCH_THRESHOLD = 0.55
+
+
 def parse_group_answer(question: dict[str, Any], raw_value: str) -> dict[str, str]:
     parsed: dict[str, str] = {}
     aliases = {field["label"].strip().lower(): field["path"] for field in question.get("fields", [])}
+    unmatched: list[str] = []
     for line in raw_value.splitlines():
         stripped = line.strip()
         if not stripped or ":" not in stripped:
@@ -451,6 +520,15 @@ def parse_group_answer(question: dict[str, Any], raw_value: str) -> dict[str, st
         normalized_label = label.strip().lower()
         if normalized_label in aliases:
             parsed[aliases[normalized_label]] = value.strip()
+        else:
+            path, score = _fuzzy_match_label(normalized_label, aliases)
+            if path and score >= FUZZY_MATCH_THRESHOLD and path not in parsed:
+                parsed[path] = value.strip()
+            else:
+                unmatched.append(label.strip())
+    if unmatched:
+        expected = ", ".join(f"'{field['label']}'" for field in question.get("fields", []))
+        print(f"⚠ 인식되지 않은 라벨: {', '.join(unmatched)}. 기대 라벨: {expected}")
     return parsed
 
 

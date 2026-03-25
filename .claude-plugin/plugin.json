@@ -5,5 +5,25 @@
   "author": {
     "name": "JunyoungJung",
     "email": "joony300@gmail.com"
-  }
+  },
+  "commands": [
+    {
+      "name": "career-coach",
+      "description": "Run the career-coach interview and document generation workflow.",
+      "source": "../commands/career-coach.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "career-consultant",
+      "description": "Expert career consultant for resume and cover letter crafting through interview-based story collection.",
+      "source": "../agents/career-consultant.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "career-coach",
+      "source": "../skills/career-coach"
+    }
+  ]
 }
